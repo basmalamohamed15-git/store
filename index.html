@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ستور | أزياء عصرية</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-banner">
+        ✨ شحن مجاني للطلبات فوق 1000 ج.م | الدفع عند الاستلام متاح لجميع المحافظات ✨
+    </div>
+
+    <header class="navbar">
+        <div class="logo"><span>ستور</span></div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحثي عن فستان، جاكيت، تيشيرت...">
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 السلة (<span id="cartCount">0</span>)
+        </button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>تشكيلة الموسم الجديدة</h1>
+            <p>تصاميم مريحة وعصرية تناسب كل أوقاتك بأفضل الخامات</p>
+            <a href="#productsSection" class="cta-btn">تسوقي الآن</a>
+        </div>
+    </section>
+
+    <section class="categories" id="productsSection">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">الكل</button>
+        <button class="cat-btn" onclick="filterCategory('women', this)">حريمي</button>
+        <button class="cat-btn" onclick="filterCategory('men', this)">رجالي</button>
+        <button class="cat-btn" onclick="filterCategory('accessories', this)">إكسسوارات</button>
+    </section>
+
+    <main class="products-grid" id="productsGrid"></main>
+        <!-- قسم مميزات المتجر -->
+    <section class="features-section">
+        <div class="feature-box">
+            <span>🚚</span>
+            <h3>شحن سريع</h3>
+            <p>توصيل لجميع المحافظات خلال 2-4 أيام</p>
+        </div>
+        <div class="feature-box">
+            <span>🔄</span>
+            <h3>استبدال واسترجاع</h3>
+            <p>إمكانية الاستبدال خلال 14 يوماً</p>
+        </div>
+        <div class="feature-box">
+            <span>💎</span>
+            <h3>خامات مضمونة</h3>
+            <p>معاينة المنتج قبل الدفع</p>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="store-footer">
+        <div class="logo" style="color: white; margin-bottom: 10px;">مودا<span>ستور</span></div>
+        <p>وجهتكِ الأولى للأزياء العصرية المريحة بأعلى جودة وأفضل سعر.</p>
+        <p class="copyright">© 2026 جميع الحقوق محفوظة لمتجر مودا ستور</p>
+    </footer>
+
+
+    <!-- السلة الجانبية -->
+    <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>سلة مشترياتك</h2>
+            <button class="close-btn" onclick="closeAllModals()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-msg">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>الإجمالي:</span>
+                <span id="cartTotal">0 ج.م</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckoutModal()">إتمام الطلب الآن</button>
+        </div>
+    </aside>
+
+    <!-- نافذة اختيار المقاس واللون -->
+    <div class="modal" id="productModal">
+        <button class="close-modal" onclick="closeAllModals()">✕</button>
+        <div class="modal-body" id="productModalBody"></div>
+    </div>
+
+    <!-- نافذة إتمام الطلب (بيانات العميل) -->
+    <div class="modal" id="checkoutModal">
+        <button class="close-modal" onclick="closeAllModals()">✕</button>
+        <div class="modal-body">
+            <h2 style="margin-bottom: 15px; color: var(--primary);">بيانات الشحن والتوصيل</h2>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>الاسم بالكامل:</label>
+                    <input type="text" id="custName" required placeholder="أدخلي اسمك الثلاثي">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف (واتساب):</label>
+                    <input type="tel" id="custPhone" required placeholder="01xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>المحافظة والعنوان بالتفصيل:</label>
+                    <textarea id="custAddress" rows="3" required placeholder="المدينة، اسم الشارع، رقم العمارة..."></textarea>
+                </div>
+                <div class="total-row" style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #eee;">
+                    <span>المبلغ المطلوب عند الاستلام:</span>
+                    <span id="finalTotal">0 ج.م</span>
+                </div>
+                <button type="submit" class="checkout-btn" style="margin-top: 10px;">تأكيد الطلب الآن ✔</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
